@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Diary Nih Eaaa>//<</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="theme-pink">
+    <!-- floating decor -->
+    <div class="floating floating1">♡</div>
+    <div class="floating floating2">✦</div>
+    <div class="floating floating3">☁</div>
+    <div class="floating floating4">♡</div>
+
+    <!-- LOGIN -->
+    <div class="container" id="loginBox">
+      <h1 id="loginTitle">My Secret Diary 🩰</h1>
+      <p class="subtitle">Your little safe space to write everything.</p>
+      <p id="loginQuote" class="login-quote">“Write what your heart can’t say out loud.”</p>
+
+      <input type="text" id="username" placeholder="Username (@namakamu / bebas)" />
+
+      <div class="password-box">
+        <input type="password" id="password" placeholder="Password" />
+        <button type="button" onclick="togglePassword()" id="eye" class="eye-btn">🙈</button>
+      </div>
+
+      <div class="btn-group">
+        <button onclick="register()"><i class="bi bi-person-plus"></i> Register</button>
+        <button onclick="login()"><i class="bi bi-box-arrow-in-right"></i> Login</button>
+      </div>
+    </div>
+
+    <!-- APP -->
+    <div id="diaryApp" class="app-shell" style="display: none">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="profile-card">
+          <img id="profileImage" class="profile-image" src="https://via.placeholder.com/70" alt="Profile" />
+          <div>
+            <h2 id="appTitle">My Secret Diary 🩰</h2>
+            <p id="welcomeUser" class="welcome-user"></p>
+          </div>
+        </div>
+
+        <p id="dateText" class="mini-text"></p>
+        <p id="liveClock" class="mini-text"></p>
+        <p id="dailyQuote" class="daily-quote"></p>
+
+        <div class="small-btn-group">
+          <button onclick="showRandomQuote()">📜 New Quote</button>
+          <button onclick="switchPage('account')">⚙ Account</button>
+        </div>
+
+        <div class="theme-wrap">
+          <label for="themePicker">Theme</label>
+          <select id="themePicker" onchange="changeTheme()">
+            <option value="theme-pink">Pink 🩰</option>
+            <option value="theme-lilac">Lilac 🔮</option>
+            <option value="theme-winter">Winter ❄</option>
+            <option value="theme-forest">Forest 🎍</option>
+            <option value="theme-autumn">Autumn 🍂</option>
+            <option value="theme-sunny">Sunny 👑</option>
+            <option value="theme-vintage">Vintage 🕰</option>
+            <option value="theme-cherry">Cherry 🍒</option>
+          </select>
+        </div>
+
+        <div class="date-nav">
+          <label for="diaryDate">Pilih Tanggal</label>
+          <input type="date" id="diaryDate" onchange="loadEntriesByDate()" />
+
+          <div class="date-btns">
+            <button onclick="changeDay(-1)">⬅ Prev</button>
+            <button onclick="goToday()">Today</button>
+            <button onclick="changeDay(1)">Next ➡</button>
+          </div>
+        </div>
+
+        <div class="theme-wrap">
+          <label for="searchInput">Search Diary 🔍</label>
+          <input type="text" id="searchInput" placeholder="Cari judul / isi..." oninput="renderEntryList()" />
+        </div>
+
+        <div class="theme-wrap">
+          <label for="moodFilter">Filter Mood 😊</label>
+          <select id="moodFilter" onchange="renderEntryList()">
+            <option value="all">All Mood</option>
+            <option value="happy">😊 Happy</option>
+            <option value="sad">😢 Sad</option>
+            <option value="angry">😠 Angry</option>
+            <option value="tired">😴 Tired</option>
+            <option value="love">💗 Love</option>
+          </select>
+        </div>
+
+        <div class="small-btn-group">
+          <button onclick="exportTxt()">📄 Export TXT</button>
+          <button onclick="exportPDF()">🖨 Save PDF</button>
+        </div>
+
+        <div class="small-btn-group">
+  <button onclick="togglePinLock()">🔐 PIN Lock</button>
+</div>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </aside>
+
+      <!-- MAIN -->
+      <main class="main-content">
+        <div class="top-bar">
+          <div>
+            <h1 id="selectedDateTitle">Diary Entries</h1>
+            <p id="entryCount" class="mini-text">0 entries</p>
+          </div>
+          <p id="saveStatus" class="save-status">Ready ✨</p>
+        </div>
+
+        <!-- PAGE TABS -->
+        <div class="page-tabs">
+          <button class="tab-btn active" onclick="switchPage('diary')" id="tabDiary">📖 Diary</button>
+          <button class="tab-btn" onclick="switchPage('insights')" id="tabInsights">📊 Insights</button>
+          <button class="tab-btn" onclick="switchPage('account')" id="tabAccount">⚙ Account</button>
+        </div>
+
+        <!-- ACCOUNT PAGE -->
+        <section id="accountPage" class="page-section">
+          <h3>Account Settings</h3>
+
+          <div class="settings-grid">
+            <input type="text" id="newUsername" placeholder="Ubah username kamu..." />
+            <input type="password" id="newPassword" placeholder="Ubah password baru..." />
+
+            <label class="upload-label">
+              <i class="bi bi-camera-fill"></i> Upload Foto Profil
+              <input type="file" id="profileUpload" accept="image/*" onchange="uploadProfileImage(event)" hidden />
+              <img id="profilePreview" style="width: 70px; border-radius: 50%; display: none; margin-top: 10px" />
+            </label>
+
+            <button onclick="saveProfileSettings()">💾 Save Account</button>
+            <button onclick="removeProfileImage()">🗑 Hapus Foto Profil</button>
+            <button onclick="switchPage('diary')">⬅ Kembali ke Diary</button>
+          </div>
+        </section>
+
+        <!-- DIARY PAGE -->
+        <section id="diaryPage" class="page-section active-page">
+          <div class="content-grid">
+            <!-- ENTRY LIST -->
+            <section class="entry-list-panel">
+  <div class="entries-header">
+    <h3>Entries</h3>
+    <button class="new-entry-top" onclick="newEntry()">＋ New</button>
+  </div>
+
+  <div id="entryList" class="entry-list"></div>
+</section>
+
+            <!-- EDITOR -->
+            <section class="editor-panel">
+              <h3 id="editorTitle">New Entry</h3>
+
+              <input type="text" id="entryTitle" placeholder="Judul diary..." oninput="autoSaveDraft()" />
+
+              <select id="entryMood" onchange="autoSaveDraft()">
+                <option value="happy">😊 Happy</option>
+                <option value="sad">😢 Sad</option>
+                <option value="angry">😠 Angry</option>
+                <option value="tired">😴 Tired</option>
+                <option value="love">💗 Love</option>
+              </select>
+
+              <textarea id="entryContent" placeholder="Tulis isi diary kamu..." oninput="autoSaveDraft()"></textarea>
+
+              <label class="mini-text">Photo for this entry 🖼️</label>
+              <input type="file" id="entryPhoto" accept="image/*" onchange="previewEntryPhoto(event)" />
+              <img id="entryPhotoPreview" class="entry-photo-preview" src="" alt="Preview" style="display: none" />
+
+              <div class="editor-actions">
+                <button onclick="saveEntry()">💾 Save Entry</button>
+                <button onclick="deleteCurrentEntry()">🗑️ Delete Entry</button>
+                <button onclick="clearEditor()">🧹 Clear Editor</button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- INSIGHTS PAGE -->
+        <section id="insightsPage" class="page-section">
+          <div class="bottom-widgets">
+            <section class="entry-list-panel">
+              <h3>Mood Tracker Calendar 📅</h3>
+              <div id="moodTracker" class="mood-tracker-grid"></div>
+            </section>
+
+            <section class="entry-list-panel">
+              <h3>Statistik Mood Kamu 📊</h3>
+              <div id="moodStats" class="stats-box"></div>
+            </section>
+
+            <section class="entry-list-panel">
+              <h3>Mini Music Player 🎧</h3>
+              <p id="musicTitle" class="mini-text">Belum ada lagu dipilih</p>
+
+              <input type="file" id="musicUpload" accept="audio/*" onchange="uploadMusic(event)" />
+
+              <audio id="audioPlayer" controls style="width: 100%; margin-top: 10px"></audio>
+
+              <div class="small-btn-group" style="margin-top: 12px">
+                <button onclick="playUploadedMusic()">▶ Play</button>
+                <button onclick="stopMusic()">⏹ Stop</button>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="script.js"></script>
+    <div id="toast" class="toast"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  </body>
+</html>
